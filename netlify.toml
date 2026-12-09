@@ -1,0 +1,7 @@
+[build]
+  base = "task-manager"
+  command = "npm run build"
+  publish = "src"
+
+[build.environment]
+  NODE_VERSION = "22"

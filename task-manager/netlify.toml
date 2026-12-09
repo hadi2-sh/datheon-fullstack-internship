@@ -1,3 +1,0 @@
-# Free hosting: connect the repo in Netlify, base directory = task-manager
-[build]
-  publish = "src"
