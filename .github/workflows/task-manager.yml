@@ -1,0 +1,26 @@
+name: Task Manager CI
+on:
+  push:
+    branches: [main]
+    paths: ['task-manager/**', '.github/workflows/task-manager.yml']
+  pull_request:
+    paths: ['task-manager/**']
+defaults:
+  run:
+    working-directory: task-manager
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: npm run build
+      - name: Build Docker image
+        run: docker build -t task-manager:ci .
+      - name: Smoke-test container health endpoint
+        run: |
+          docker run -d --name tm -p 8080:80 task-manager:ci
+          for i in $(seq 1 10); do curl -fs http://localhost:8080/health && exit 0; sleep 1; done
+          docker logs tm; exit 1

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <meta name="description" content="A fast, accessible task manager with categories, due dates, search and drag-and-drop.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="card">
+    <h1>Task Manager</h1>
+    <form id="task-form" novalidate>
+      <input name="title" placeholder="What needs doing?" aria-label="Task title" maxlength="120" autocomplete="off">
+      <select name="category" aria-label="Category"></select>
+      <input name="dueDate" type="date" aria-label="Due date">
+      <button id="submit" type="submit">Add task</button>
+      <button id="cancel" type="button" class="ghost" hidden>Cancel</button>
+      <p id="form-error" class="error" role="alert"></p>
+    </form>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search tasks…" aria-label="Search tasks">
+      <div class="filters" role="group" aria-label="Filter">
+        <button data-status="all">All</button>
+        <button data-status="active">Active</button>
+        <button data-status="completed">Completed</button>
+      </div>
+    </div>
+    <ul id="task-list"></ul>
+    <p id="empty" hidden>No tasks to show.</p>
+    <footer><span id="count"></span><button id="clear-done" class="ghost">Clear completed</button></footer>
+  </main>
+</body>
+</html>
